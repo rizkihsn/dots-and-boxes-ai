@@ -3,7 +3,7 @@
 > **Tugas Kecerdasan Buatan — S1 Teknik Informatika**
 > Implementasi Minimax Algorithm & Alpha-Beta Pruning dengan Visualisasi Game Tree Real-time
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Available-brightgreen)](https://yourdomain.my.id)
+[![Live Demo](https://dots-and-boxes-ai-beta.vercel.app/)](https://www.ikihsn.my.id/)
 
 ---
 
@@ -50,7 +50,7 @@ Proyek ini merupakan implementasi mandiri dari fondasi Kecerdasan Buatan dalam p
 - **Rendering**: Canvas API (papan permainan) + SVG (game tree)
 - **Algoritma**: Minimax & Alpha-Beta Pruning — diimplementasikan dari nol (zero dependency)
 - **Audio**: Web Audio API
-- **Hosting**: Domain `.my.id` (Niagahoster / IDCloudHost)
+- **Hosting**: Domain `.my.id` (IDwebhost)
 
 ---
 
@@ -73,6 +73,10 @@ python -m http.server 8080
 ```
 
 Lalu buka `http://localhost:8080` di browser.
+
+# Atau menggunakan link domain .my.id
+https://www.ikihsn.my.id/ 
+
 
 ### Dengan npm (jika tersedia)
 ```bash
@@ -162,9 +166,9 @@ alphaBeta(state, depth, α, β, isMaximizing):
 
 ## 🔗 Links
 
-- **🌐 Live Demo**: `[MASUKKAN LINK DEMO DI SINI]`
-- **📁 Repository**: `https://github.com/[NAMA-GITHUB]/adversarial-search-[NAMA-ATAU-NIM]`
-- **💼 LinkedIn**: `[MASUKKAN LINK LINKEDIN ANDA DI SINI]`
+- **🌐 Live Demo**: `https://www.ikihsn.my.id/`
+- **📁 Repository**: `https://github.com/rizkihsn/dots-and-boxes-ai.git-[Rizki Hasan Fauzi-301240071-Teknik Informatika`
+- **💼 LinkedIn**: `https://www.linkedin.com/posts/rizki-hasan-fauzi-86007a3b7_artificialintelligence-gameai-minimax-ugcPost-7471337198777303042-JGRr/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGWir0gBhGfIikYaemLlp0lbKB2M0DSXg2c`
 
 ---
 
