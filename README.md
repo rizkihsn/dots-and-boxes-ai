@@ -4,8 +4,6 @@
 > Implementasi Minimax Algorithm & Alpha-Beta Pruning dengan Visualisasi Game Tree Real-time
 
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Available-brightgreen)](https://yourdomain.my.id)
-[![GitHub](https://img.shields.io/badge/GitHub-Public-blue)](https://github.com/username/adversarial-search-nim)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 ---
 
