@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dots and Boxes AI - Minimax &amp; Alpha-Beta Pruning</title>
+    <meta name="description"
+        content="Simulasi permainan Dots and Boxes dengan AI menggunakan algoritma Minimax dan Alpha-Beta Pruning. Visualisasi game tree real-time.">
+    <meta property="og:title" content="Dots and Boxes AI — Adversarial Search Simulator">
+    <meta property="og:description"
+        content="Mainkan Dots and Boxes melawan AI cerdas dengan visualisasi game tree Minimax &amp; Alpha-Beta Pruning.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <base href="./">
+</head>
+
+<body>
+    <!-- =============================================
+         SPLASH SCREEN
+    ============================================= -->
+    <div id="screen-splash" class="screen screen-active">
+        <div class="splash-bg"></div>
+        <div class="splash-particles" id="splashParticles"></div>
+
+        <div class="splash-main">
+            <div class="splash-content">
+                <div class="splash-logo-wrap">
+                    <img src="assets/icons/game-logo.svg" alt="Logo" class="splash-logo" id="splashLogo">
+                </div>
+                <h1 class="splash-title">DOTS AND BOXES AI</h1>
+                <p class="splash-subtitle">Minimax &amp; Alpha-Beta Pruning · Adversarial Search</p>
+                <div class="splash-badge">🤖 AI Powered · Kecerdasan Buatan</div>
+                <button class="splash-play-btn" id="btnSplashPlay" aria-label="Mulai bermain">
+                    <span class="play-icon">▶</span>
+                    <span>Play Game</span>
+                </button>
+                <p class="splash-hint">Klik untuk mulai</p>
+            </div>
+        </div>
+
+        <div class="splash-info-section">
+            <div class="info-card">
+                <h2>Tentang Dots and Boxes</h2>
+                <p>Dots and Boxes adalah permainan pensil dan kertas klasik untuk dua pemain (dalam proyek ini, Anda
+                    melawan AI cerdas). Permainan dimulai dengan sebuah bidang grid berisi titik-titik kosong.</p>
+
+                <h3>Aturan Permainan</h3>
+                <ul>
+                    <li>Setiap giliran, pemain menambahkan sebuah garis vertikal atau horizontal di antara dua titik
+                        yang berdekatan.</li>
+                    <li>Pemain yang berhasil menyelesaikan sisi keempat dari sebuah kotak 1x1 akan "memiliki" kotak
+                        tersebut dan mendapatkan 1 poin.</li>
+                    <li>Pemain yang menutup kotak juga berhak <strong>dan wajib</strong> mendapatkan giliran ekstra
+                        secara berturut-turut.</li>
+                    <li>Permainan berakhir ketika tidak ada lagi garis yang bisa digambar (semua kotak terisi). Pemain
+                        dengan poin terbanyak menang.</li>
+                </ul>
+
+                <h3>Algoritma AI (Kecerdasan Buatan)</h3>
+                <p>AI dalam aplikasi ini menggunakan algoritma pencarian adversarial (Game Tree Search):</p>
+                <ul>
+                    <li><strong>Minimax:</strong> Algoritma klasik yang mengeksplorasi seluruh kemungkinan langkah untuk
+                        mencari keputusan terbaik yang memaksimalkan skor AI dan meminimalkan skor pemain.</li>
+                    <li><strong>Alpha-Beta Pruning:</strong> Versi optimasi dari Minimax yang secara pintar memangkas
+                        cabang (pilihan langkah) yang sudah pasti buruk, sehingga AI dapat berpikir lebih cepat dan
+                        menjangkau kedalaman pencarian (Search Depth) yang lebih jauh.</li>
+                </ul>
+            </div>
+
+            <div class="splash-footer">
+                <p>Tugas Kecerdasan Buatan — Pencarian Adversarial (Game Playing) · S1 Teknik Informatika</p>
+                <p class="footer-sub">Implementasi Minimax Algorithm &amp; Alpha-Beta Pruning dari nol · Dots and Boxes
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         SETUP SCREEN
+    ============================================= -->
+    <div id="screen-setup" class="screen">
+        <div class="setup-header">
+            <div class="setup-header-brand">
+                <img src="assets/icons/game-logo.svg" alt="Logo" class="setup-logo">
+                <span>DOTS AND BOXES AI</span>
+            </div>
+            <div class="setup-header-actions">
+                <button class="icon-btn" id="btnSetupSound" title="Toggle suara" aria-label="Toggle suara">
+                    <img id="setupSoundIcon" src="assets/icons/sound-on.svg" alt="Suara">
+                </button>
+                <button class="icon-btn" id="btnSetupTheme" title="Toggle tema" aria-label="Toggle tema">
+                    <img id="setupThemeIcon" src="assets/icons/sun.svg" alt="Tema">
+                </button>
+            </div>
+        </div>
+
+        <div class="setup-body">
+            <div class="setup-card">
+                <h2 class="setup-title">⚙️ OPTIONS</h2>
+
+                <!-- Mode Permainan -->
+                <div class="setup-row">
+                    <div class="setup-label">Mode Permainan</div>
+                    <div class="setup-selector" id="selectorMode">
+                        <button class="sel-arrow" id="btnModeLeft" aria-label="Mode sebelumnya">◀</button>
+                        <div class="sel-value" id="selModeValue">Human vs AI</div>
+                        <button class="sel-arrow" id="btnModeRight" aria-label="Mode berikutnya">▶</button>
+                    </div>
+                    <div class="setup-player-icons" id="playerIcons">
+                        <span class="player-icon human" id="icon-p1" title="Klik untuk ganti tipe">👤</span>
+                        <span class="player-icon ai" id="icon-p2" title="AI">🤖</span>
+                    </div>
+                </div>
+
+                <!-- Algoritma AI -->
+                <div class="setup-row" id="setupAlgoRow">
+                    <div class="setup-label">Algoritma AI</div>
+                    <div class="setup-selector" id="selectorAlgo">
+                        <button class="sel-arrow" id="btnAlgoLeft" aria-label="Algoritma sebelumnya">◀</button>
+                        <div class="sel-value" id="selAlgoValue">Alpha-Beta</div>
+                        <button class="sel-arrow" id="btnAlgoRight" aria-label="Algoritma berikutnya">▶</button>
+                    </div>
+                </div>
+
+                <!-- Search Depth -->
+                <div class="setup-row" id="setupDepthRow">
+                    <div class="setup-label">Search Depth (Kedalaman)</div>
+                    <div class="setup-selector">
+                        <button class="sel-arrow" id="btnDepthLeft" aria-label="Depth kurang">◀</button>
+                        <div class="sel-value" id="selDepthValue">3</div>
+                        <button class="sel-arrow" id="btnDepthRight" aria-label="Depth tambah">▶</button>
+                    </div>
+                    <div class="setup-hint">Lebih tinggi = AI lebih cerdas, lebih lambat</div>
+                </div>
+
+                <!-- Board Size -->
+                <div class="setup-row">
+                    <div class="setup-label">Ukuran Papan</div>
+                    <div class="setup-selector" id="selectorBoard">
+                        <button class="sel-arrow" id="btnBoardLeft" aria-label="Ukuran sebelumnya">◀</button>
+                        <div class="sel-value" id="selBoardValue">3 × 3</div>
+                        <button class="sel-arrow" id="btnBoardRight" aria-label="Ukuran berikutnya">▶</button>
+                    </div>
+                    <div class="setup-hint">Jumlah kotak yang dapat diisi</div>
+                </div>
+
+                <!-- Board Preview -->
+                <div class="board-preview" id="boardPreview">
+                    <!-- dots dirender oleh JS -->
+                </div>
+
+                <button class="setup-start-btn" id="btnSetupStart" aria-label="Mulai permainan">
+                    Start
+                </button>
+                <button class="setup-start-btn quit-btn" id="btnSetupQuit" aria-label="Keluar permainan"
+                    style="background: rgba(255,50,50,0.1); color: #ff5252; border-color: rgba(255,50,50,0.3); margin-top: 1rem;">
+                    Quit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         GAME SCREEN
+    ============================================= -->
+    <div id="screen-game" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-brand">
+                    <img src="assets/icons/game-logo.svg" alt="Logo" class="header-logo">
+                    <div>
+                        <h1>DOTS AND BOXES AI</h1>
+                        <p class="subtitle">Minimax &amp; Alpha-Beta Pruning · Adversarial Search</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="btnToggleSound" title="Toggle suara" aria-label="Toggle suara">
+                        <img id="soundIcon" src="assets/icons/sound-on.svg" alt="Suara aktif">
+                    </button>
+                    <button class="icon-btn" id="btnHeaderTheme" title="Toggle tema" aria-label="Toggle tema">
+                        <img id="themeIcon" src="assets/icons/sun.svg" alt="Light mode">
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Controls & Settings -->
+            <section class="control-section">
+
+                <!-- Scoreboard -->
+                <div class="scoreboard">
+                    <h3><img src="assets/icons/player.svg" alt="" class="section-icon"> Skor</h3>
+                    <div class="score-container">
+                        <div class="score-box human" id="scoreBoxHuman">
+                            <div class="score-label">
+                                <img src="assets/icons/player.svg" alt="" class="score-icon">
+                                <span id="humanScoreLabel">You</span>
+                            </div>
+                            <div class="score-value" id="humanScore">0</div>
+                            <div class="turn-indicator" id="turnIndicatorHuman">GILIRAN MU</div>
+                        </div>
+                        <div class="score-box ai" id="scoreBoxAI">
+                            <div class="score-label">
+                                <img src="assets/icons/ai.svg" alt="" class="score-icon">
+                                <span id="aiScoreLabel">AI</span>
+                            </div>
+                            <div class="score-value" id="aiScore">0</div>
+                            <div class="turn-indicator" id="turnIndicatorAI">GILIRAN MU</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Perbandingan Node -->
+                <div class="compare-panel">
+                    <div class="compare-header">
+                        <h3>📊 Perbandingan Node: Minimax vs Alpha-Beta</h3>
+                        <p class="stats-hint">Data akumulatif setiap giliran AI. Bandingkan efisiensi kedua algoritma.
+                        </p>
+                    </div>
+                    <div class="compare-table-wrapper" id="compareTableWrapper">
+                        <table class="compare-table" id="compareTable" aria-label="Tabel perbandingan node">
+                            <thead>
+                                <tr>
+                                    <th>Giliran</th>
+                                    <th>Algoritma</th>
+                                    <th>Depth</th>
+                                    <th>Node Dievaluasi</th>
+                                    <th>Node Dipangkas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compareTableBody">
+                                <tr>
+                                    <td colspan="5" class="table-empty">Belum ada data — tunggu AI bergerak.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Panel (in-game) -->
+                <div class="settings-panel">
+                    <h3>Kontrol Permainan</h3>
+
+                    <!-- Buttons -->
+                    <div class="button-group vertical">
+                        <button class="btn btn-primary" id="btnReset" aria-label="Reset permainan">
+                            <img src="assets/icons/reset.svg" alt="" class="btn-icon"> Reset Permainan
+                        </button>
+                        <button class="btn btn-setup" id="btnGoSetup" aria-label="Kembali ke setup">
+                            ⚙️ Ubah Pengaturan
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Center Panel: Game Board -->
+            <section class="game-section">
+                <div class="game-wrapper" id="gameWrapper">
+                    <div class="game-top-bar">
+                        <h2><img src="assets/icons/game-logo.svg" alt="" class="section-icon"> Papan Permainan</h2>
+                        <!-- Spacing to keep header balanced -->
+                        <div style="width: 32px;"></div>
+                    </div>
+                    <div class="game-status-bar">
+                        <div class="status-chip" id="chipTurn">
+                            <span class="chip-dot active-dot"></span>
+                            <span id="currentTurn">You</span>
+                        </div>
+                        <div class="status-chip" id="chipStatus">
+                            <span id="gameStatus">Bermain</span>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="gameCanvas" width="400" height="400" aria-label="Papan Dots and Boxes"></canvas>
+                    </div>
+                    <!-- AI Thinking bar -->
+                    <div class="ai-thinking-bar" id="aiThinkingBar">
+                        <div class="ai-bar-fill"></div>
+                        <span>AI sedang berpikir...</span>
+                    </div>
+                </div>
+
+
+            </section>
+
+            <!-- Right Panel: Logs & Stats -->
+            <section class="right-section">
+                <!-- Log Monitor Simulasi -->
+                <div class="log-monitor-panel">
+                    <div class="log-header">
+                        <div class="log-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="log-title">LOG MONITOR SIMULASI</span>
+                    </div>
+                    <div class="log-content" id="logContent">
+                        <!-- Logs akan muncul di sini -->
+                    </div>
+                </div>
+
+                <!-- Stats Panel -->
+                <div class="stats-panel">
+                    <h3>Statistik Pencarian AI</h3>
+                    <p class="stats-hint">Diperbarui setelah AI bergerak.</p>
+                    <div class="stats-grid-2">
+                        <div class="stat-item-2">
+                            <span class="stat-label">Algoritma terakhir</span>
+                            <span class="stat-value" id="lastAlgorithm">—</span>
+                        </div>
+                        <div class="stat-item-2">
+                            <span class="stat-label">Node dievaluasi</span>
+                            <span class="stat-value" id="nodesEvaluated">0</span>
+                        </div>
+                        <div class="stat-item-2">
+                            <span class="stat-label">Node dipangkas</span>
+                            <span class="stat-value" id="prunedNodes">0</span>
+                        </div>
+                        <div class="stat-item-2">
+                            <span class="stat-label">Efisiensi pruning</span>
+                            <span class="stat-value" id="efficiency">—</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Panel: Game Tree Visualization -->
+            <section class="tree-section">
+                <div class="tree-wrapper">
+                    <h3><img src="assets/icons/game-logo.svg" alt="" class="section-icon"> Visualisasi Game Tree</h3>
+                    <p class="tree-hint">Visualisasi langkah yang dipertimbangkan AI. Muncul setelah AI bergerak.</p>
+                    <div class="tree-container" id="treeContainer">
+                        <p class="tree-empty" id="treeEmpty">Belum ada pohon — mainkan satu langkah lalu tunggu giliran
+                            AI.</p>
+                        <div id="treeSvgWrapper" class="tree-svg-wrapper">
+                            <svg id="treeSvg" class="tree-svg" aria-hidden="true"></svg>
+                        </div>
+                        <div class="tree-controls">
+                            <button class="tree-btn" id="btnZoomIn" title="Zoom In">+</button>
+                            <button class="tree-btn" id="btnZoomOut" title="Zoom Out">-</button>
+                            <button class="tree-btn" id="btnZoomReset" title="Reset Zoom">↺</button>
+                        </div>
+                    </div>
+                    <!-- Legenda -->
+                    <div class="tree-legend">
+                        <div class="legend-item">
+                            <span class="legend-color max"></span>
+                            <span>MAX Node (AI)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color min"></span>
+                            <span>MIN Node (Human)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color pruned"></span>
+                            <span>Pruned Node ✂</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color selected"></span>
+                            <span>Jalur Terbaik ✓</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Tugas Kecerdasan Buatan — Pencarian Adversarial (Game Playing) · S1 Teknik Informatika</p>
+            <p class="footer-sub">Implementasi Minimax Algorithm &amp; Alpha-Beta Pruning dari nol · Dots and Boxes</p>
+        </footer>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal-overlay" id="modalOverlay" aria-modal="true" role="dialog" aria-hidden="true">
+        <div class="modal-card" style="position: relative;">
+            <button class="icon-btn" id="btnModalClose" aria-label="Tutup popup" style="position: absolute; top: 10px; right: 10px; font-weight: bold;">✕</button>
+            <div class="modal-icon" id="modalIcon">🎉</div>
+            <h2 class="modal-title" id="modalTitle">Kamu Menang!</h2>
+            <div class="modal-scores">
+                <div class="modal-score-item">
+                    <span id="modalHumanLabel">You</span>
+                    <strong id="modalHumanScore">0</strong>
+                </div>
+                <div class="modal-score-sep">vs</div>
+                <div class="modal-score-item">
+                    <span id="modalAILabel">AI</span>
+                    <strong id="modalAIScore">0</strong>
+                </div>
+            </div>
+            <div class="modal-btns">
+                <button class="btn btn-primary" id="btnModalReplay" aria-label="Main lagi">▶ Main Lagi</button>
+                <button class="btn btn-setup" id="btnModalSetup" aria-label="Kembali ke setup">⚙️ Setup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/assets.js"></script>
+    <script src="js/tree.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/minimax.js"></script>
+    <script src="js/alphabeta.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

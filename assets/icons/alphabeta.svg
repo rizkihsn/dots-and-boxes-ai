@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <circle cx="12" cy="5" r="3" fill="#00ffaa" opacity="0.8"/>
+  <circle cx="6" cy="17" r="3" fill="#ffb700" opacity="0.8"/>
+  <circle cx="18" cy="17" r="3" fill="#ff5252" opacity="0.4" stroke="#ff5252" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <line x1="12" y1="8" x2="6" y2="14" stroke="rgba(0,255,170,0.5)" stroke-width="1.5"/>
+  <line x1="12" y1="8" x2="18" y2="14" stroke="rgba(255,82,82,0.3)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="16" y="19" font-size="5" fill="#ff5252" font-family="Arial" font-weight="bold">✂</text>
+</svg>
